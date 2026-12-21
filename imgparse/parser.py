@@ -650,3 +650,29 @@ class MetadataParser:
             raise ParsingError(
                 "Couldn't parse GPS accuracy. Sensor might not be supported"
             )
+
+    def rig_offsets(self) -> tuple[float, float, float]:
+        """Get the rig offsets in millimeters for x, y, and z."""
+        try:
+            x_offset, y_offset, z_offset = (
+                float(value)
+                for value in self.xmp_data[self.xmp_tags.RIG_OFFSETS].split(",")
+            )
+            return x_offset, y_offset, z_offset
+        except (KeyError, ValueError):
+            raise ParsingError(
+                "Couldn't parse rig offsets. Sensor might not be supported"
+            )
+
+    def rig_relatives(self) -> tuple[float, float, float]:
+        """Get the rig relatives in degrees for x, y, and z."""
+        try:
+            x_relative, y_relative, z_relative = (
+                float(value)
+                for value in self.xmp_data[self.xmp_tags.RIG_RELATIVES].split(",")
+            )
+            return x_relative, y_relative, z_relative
+        except (KeyError, ValueError):
+            raise ParsingError(
+                "Couldn't parse rig relatives. Sensor might not be supported"
+            )

@@ -33,6 +33,8 @@ class XMPTags:
     Y_ACCURACY_M: str = ""
     Z_ACCURACY_M: str = ""
     ALTITUDE_SOURCE: str = ""
+    RIG_RELATIVES: str = "Camera:RigRelatives"
+    RIG_OFFSETS: str = "Camera:RigOffsets"
 
 
 class SenteraTags(XMPTags):
